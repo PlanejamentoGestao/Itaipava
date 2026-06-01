@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Itaipava 2026 · Projetos DICOM por Superintendência</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:       #1B2A4A;
+  --navy2:      #243656;
+  --amber:      #C8873A;
+  --amber-pale: #F5E6D0;
+  --parchment:  #F6F3EE;
+  --parchment2: #EDE8E0;
+  --white:      #FFFFFF;
+  --ink:        #1E1E1E;
+  --ink-60:     #555555;
+  --ink-30:     #AAAAAA;
+  --rule:       #D8D2C8;
+  --c-mkt:   #1B5E8F;
+  --c-ide:   #1F6B5C;
+  --c-ia:    #B07228;
+  --c-rel:   #5A3478;
+  --c-com:   #8B1A3E;
+  --c-plan:  #2D5A1B;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--parchment);color:var(--ink);line-height:1.65}
+
+/* COVER */
+.cover{min-height:100vh;background:var(--navy);display:grid;grid-template-rows:1fr auto;position:relative;overflow:hidden}
+.cover-geo{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.cover-geo svg{position:absolute;inset:0;width:100%;height:100%}
+.cover-body{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:80px 72px;gap:60px;position:relative;z-index:1}
+.cover-overline{font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);margin-bottom:28px;display:flex;align-items:center;gap:12px}
+.cover-overline::before{content:'';display:inline-block;width:32px;height:2px;background:var(--amber)}
+.cover-title{font-family:'Cormorant Garamond',serif;font-size:clamp(54px,8vw,104px);font-weight:700;line-height:.92;color:var(--white);margin-bottom:6px}
+.cover-year{font-family:'Cormorant Garamond',serif;font-size:clamp(72px,11vw,148px);font-weight:700;line-height:.88;color:rgba(255,255,255,.07);display:block;margin-bottom:36px;letter-spacing:-.03em}
+.cover-tagline{font-size:15px;font-weight:300;color:rgba(255,255,255,.55);line-height:1.75;max-width:380px;margin-bottom:48px}
+.cover-right{display:flex;flex-direction:column;gap:10px}
+.csc{display:flex;align-items:center;gap:16px;padding:17px 22px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);text-decoration:none;transition:background .2s,transform .2s,border-color .2s}
+.csc:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.16);transform:translateX(6px)}
+.csc-bar{width:4px;min-width:4px;height:34px;border-radius:2px}
+.csc-info{flex:1}
+.csc-num{font-size:10px;font-weight:600;letter-spacing:.14em;color:rgba(255,255,255,.3);margin-bottom:2px}
+.csc-name{font-size:13.5px;font-weight:500;color:var(--white)}
+.csc-n{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;color:rgba(255,255,255,.2)}
+.cover-bottom{position:relative;z-index:1;border-top:1px solid rgba(255,255,255,.07);padding:18px 72px;display:flex;align-items:center;justify-content:space-between}
+.cover-bottom-l{font-size:11px;color:rgba(255,255,255,.28);letter-spacing:.07em}
+.cover-bottom-r{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:rgba(255,255,255,.4);letter-spacing:.1em}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:200;background:var(--navy);border-bottom:1px solid rgba(200,135,58,.22);display:flex;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{white-space:nowrap;padding:13px 22px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4);text-decoration:none;border-bottom:2px solid transparent;position:relative;top:1px;transition:color .2s,border-color .2s;flex-shrink:0}
+.nav a:hover{color:rgba(255,255,255,.8)}
+.nav a.active{color:var(--amber);border-bottom-color:var(--amber)}
+
+/* SECTION */
+.section{scroll-margin-top:44px}
+
+/* SUPER HEADER */
+.super-hd{color:var(--white);padding:60px 72px 52px;position:relative;overflow:hidden}
+.super-hd::after{content:attr(data-bg);position:absolute;right:48px;bottom:-16px;font-family:'Cormorant Garamond',serif;font-size:140px;font-weight:700;color:rgba(255,255,255,.04);line-height:1;pointer-events:none;letter-spacing:-.03em}
+.super-eyebrow{font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.42);margin-bottom:14px}
+.super-title{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,4vw,52px);font-weight:700;line-height:1.1}
+.super-title em{font-style:italic;opacity:.75}
+
+/* CONTENT */
+.content{background:var(--parchment);padding:0 72px 60px}
+
+/* BLOCK HEADER */
+.bh{padding-top:44px;padding-bottom:18px;display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--rule);margin-bottom:24px}
+.bh-label{font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-30)}
+.bh-title{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:700;color:var(--ink)}
+
+/* PROJECT CARD */
+.pc{background:var(--white);border-radius:12px;border:1px solid var(--rule);margin-bottom:18px;overflow:hidden;transition:box-shadow .2s,transform .2s}
+.pc:hover{box-shadow:0 8px 32px rgba(27,42,74,.09);transform:translateY(-2px)}
+.pc-stripe{height:4px}
+.pc-inner{padding:26px 30px 30px}
+.pc-idx{font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-30);margin-bottom:8px}
+.pc-title{font-family:'Cormorant Garamond',serif;font-size:23px;font-weight:700;color:var(--navy);line-height:1.2;margin-bottom:14px}
+.pc-desc{font-size:14px;color:var(--ink-60);line-height:1.78}
+.pc-desc strong{color:var(--ink);font-weight:600}
+
+/* GRID */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+
+/* FORMAT BLOCK */
+.fb{background:var(--navy);border-radius:12px;overflow:hidden;margin-bottom:14px}
+.fb-head{padding:20px 30px 14px;border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:flex-start;gap:14px}
+.fb-icon{font-size:22px;margin-top:2px;flex-shrink:0}
+.fb-meta{}
+.fb-label{font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.35)}
+.fb-title{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:700;color:var(--amber);margin-top:4px;line-height:1.3}
+.fb-body{padding:22px 30px 26px}
+.fb-text{font-size:14px;font-weight:300;color:rgba(255,255,255,.82);line-height:1.82;white-space:pre-wrap}
+.fb-text strong{font-weight:600;color:var(--white)}
+
+/* QUOTE */
+.quote{margin:0 0 20px;padding:20px 26px;border-left:3px solid var(--amber);background:var(--amber-pale);border-radius:0 8px 8px 0;font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;font-weight:600;color:var(--navy);line-height:1.5}
+
+/* PROPOSAL */
+.prop{background:var(--white);border:1px solid var(--rule);border-radius:10px;margin-bottom:14px;overflow:hidden}
+.prop-head{padding:15px 24px;display:flex;align-items:center;gap:14px}
+.prop-num{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--white);flex-shrink:0}
+.prop-name{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:700;color:var(--navy)}
+.prop-body{padding:0 24px 20px;font-size:14px;color:var(--ink-60);line-height:1.8;white-space:pre-wrap}
+.prop-body strong{color:var(--ink);font-weight:600}
+.prop-body em{font-style:italic;color:var(--ink)}
+
+/* SUB GROUP LABEL */
+.sg{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;margin:28px 0 14px;display:block}
+
+/* RULE */
+.hr{height:1px;background:var(--parchment2);border:none}
+
+/* FOOTER */
+.footer{background:var(--navy);padding:60px 72px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:40px}
+.footer-copy{font-family:'Cormorant Garamond',serif;font-size:46px;font-weight:700;color:var(--white);line-height:1.1}
+.footer-copy em{color:var(--amber);font-style:italic}
+.footer-meta{font-size:11px;color:rgba(255,255,255,.28);letter-spacing:.07em;text-align:right;line-height:1.8}
+.footer-brand{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;color:rgba(255,255,255,.12);text-align:right;margin-top:10px;letter-spacing:.12em}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:860px){
+  .cover-body{grid-template-columns:1fr;padding:50px 30px}
+  .cover-year{font-size:80px}
+  .super-hd{padding:48px 30px 42px}
+  .content{padding:0 30px 50px}
+  .g2,.g3{grid-template-columns:1fr}
+  .footer{grid-template-columns:1fr;padding:46px 30px}
+  .footer-meta,.footer-brand{text-align:left}
+  .cover-bottom{padding:15px 30px}
+}
+</style>
+</head>
+<body>
+
+<!-- CAPA -->
+<section class="cover">
+  <div class="cover-geo">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="1200" cy="80" r="380" fill="none" stroke="rgba(200,135,58,.1)" stroke-width="1"/>
+      <circle cx="1200" cy="80" r="250" fill="none" stroke="rgba(200,135,58,.07)" stroke-width="1"/>
+      <circle cx="1200" cy="80" r="140" fill="none" stroke="rgba(200,135,58,.05)" stroke-width="1"/>
+      <circle cx="120" cy="820" r="280" fill="none" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+      <line x1="0" y1="900" x2="720" y2="0" stroke="rgba(200,135,58,.05)" stroke-width="1"/>
+      <line x1="1440" y1="900" x2="700" y2="0" stroke="rgba(255,255,255,.03)" stroke-width="1"/>
+    </svg>
+  </div>
+
+  <div class="cover-body">
+    <div>
+      <p class="cover-overline">DICOM · FGV · Junho 2026</p>
+      <h1 class="cover-title">Itaipava</h1>
+      <span class="cover-year">2026</span>
+      <p class="cover-tagline">Projetos e propostas de apresentação elaborados pelos superintendentes da DICOM para Itaipava 2026.</p>
+
+    </div>
+    <div class="cover-right">
+      <a class="csc" href="#mkt"><span class="csc-bar" style="background:var(--c-mkt)"></span><div class="csc-info"><div class="csc-num">01</div><div class="csc-name">Mkt · Escolas e Unidades RJ e SP</div></div></a>
+      <a class="csc" href="#ide"><span class="csc-bar" style="background:var(--c-ide)"></span><div class="csc-info"><div class="csc-num">02</div><div class="csc-name">Marketing · IDE</div></div></a>
+      <a class="csc" href="#ia"><span class="csc-bar" style="background:var(--c-ia)"></span><div class="csc-info"><div class="csc-num">03</div><div class="csc-name">Gerência de Inovação e IA</div></div></a>
+      <a class="csc" href="#rel"><span class="csc-bar" style="background:var(--c-rel)"></span><div class="csc-info"><div class="csc-num">04</div><div class="csc-name">Inteligência e Relacionamento</div></div></a>
+      <a class="csc" href="#com"><span class="csc-bar" style="background:var(--c-com)"></span><div class="csc-info"><div class="csc-num">05</div><div class="csc-name">Comunicação e Digital</div></div></a>
+      <a class="csc" href="#plan"><span class="csc-bar" style="background:var(--c-plan)"></span><div class="csc-info"><div class="csc-num">06</div><div class="csc-name">Planejamento e Gestão</div></div></a>
+    </div>
+  </div>
+  <div class="cover-bottom">
+    <span class="cover-bottom-l">DICOM · Diretoria de Comunicação e Marketing · Fundação Getulio Vargas</span>
+    <span class="cover-bottom-r">FGV</span>
+  </div>
+</section>
+
+<nav class="nav" id="main-nav">
+  <a href="#mkt">Mkt Escolas</a>
+  <a href="#ide">Mkt IDE</a>
+  <a href="#ia">IA &amp; Inovação</a>
+  <a href="#rel">Relacionamento</a>
+  <a href="#com">Com. &amp; Digital</a>
+  <a href="#plan">Plan. &amp; Gestão</a>
+</nav>
+
+
+<!-- 01 MKT ESCOLAS -->
+<section class="section" id="mkt">
+  <div class="super-hd rv" style="background:linear-gradient(135deg,#0e2240 0%,var(--c-mkt) 100%)" data-bg="MKT">
+    <p class="super-eyebrow">Superintendência 01 · Marketing</p>
+    <h2 class="super-title">Sup. Mkt de Escolas e Unidades<br><em>RJ e SP</em></h2>
+  </div>
+  <div class="content">
+    <div class="bh rv"><span class="bh-label">Projetos</span><span class="bh-title">1 iniciativa</span></div>
+    <div class="pc rv">
+      <div class="pc-stripe" style="background:var(--c-mkt)"></div>
+      <div class="pc-inner">
+        <p class="pc-idx">Projeto 01</p>
+        <h3 class="pc-title">Mestrados e Doutorados FGV</h3>
+        <p class="pc-desc">Campanha, ações de comunicação e ajustes de processo integradas de todos os <strong>51 programas da FGV</strong>.</p>
+      </div>
+    </div>
+
+    <div class="bh rv"><span class="bh-label">Ideia de Formato</span><span class="bh-title">Proposta da superintendência</span></div>
+    <div class="fb rv">
+      <div class="fb-head"><span class="fb-icon">🎬</span><div><div class="fb-label">Proposta de apresentação</div><div class="fb-title">Cenário "Futuro do Marketing" + Vídeo com Apresentador Interativo</div></div></div>
+      <div class="fb-body"><p class="fb-text">Criar um cenário <strong>"Futuro do Marketing"</strong> e a FGV neste contexto. Com todos os cursos integrados num único portal e com processos seletivos integrados. Momento de captação, inscrições e seleção de candidatos. Pode ser num vídeo com alguma interação de um apresentador.</p></div>
+    </div>
+  </div>
+</section>
+<hr class="hr">
+
+
+<!-- 02 MKT IDE -->
+<section class="section" id="ide">
+  <div class="super-hd rv" style="background:linear-gradient(135deg,#0c2822 0%,var(--c-ide) 100%)" data-bg="IDE">
+    <p class="super-eyebrow">Superintendência 02 · Marketing</p>
+    <h2 class="super-title">Sup. Mkt<br><em>IDE</em></h2>
+  </div>
+  <div class="content">
+    <div class="bh rv"><span class="bh-label">Projetos</span><span class="bh-title">1 iniciativa</span></div>
+    <div class="pc rv">
+      <div class="pc-stripe" style="background:var(--c-ide)"></div>
+      <div class="pc-inner">
+        <p class="pc-idx">Projeto 01</p>
+        <h3 class="pc-title">Onde Dados Encontram Histórias</h3>
+        <p class="pc-desc">A ideia não é segmentar por programas específicos (Escolas, IDE, etc), mas sim mostrar o conceito de <em>Life Long Learning</em> e como a DICOM acompanha, entende e impacta o usuário ao longo de toda sua jornada de aprendizado e evolução profissional.</p>
+      </div>
+    </div>
+
+    <div class="bh rv"><span class="bh-label">Ideia de Formato</span><span class="bh-title">Proposta da superintendência</span></div>
+    <div class="fb rv">
+      <div class="fb-head"><span class="fb-icon">🎞️</span><div><div class="fb-label">Proposta de apresentação</div><div class="fb-title">Filme Narrativo — A Jornada de Uma Vida Inteira de Aprendizado</div></div></div>
+      <div class="fb-body"><p class="fb-text">Um vídeo abordando um jovem que começa sua jornada tentando descobrir qual caminho seguir. Entre dúvidas, sonhos e escolhas, faz seu teste vocacional, pesquisa cursos, presta vestibular e inicia sua graduação. O tempo passa, sua carreira evolui e a busca por conhecimento continua na pós-graduação, no MBA, no mestrado, no doutorado e, mais tarde, nos programas executivos e formações C-Level.
+
+Em cada etapa dessa trajetória, a DICOM conecta pesquisas, estudos, inteligência artificial, análises preditivas, CRM, tecnologia e dados comportamentais para entender o momento de cada usuário, antecipar necessidades e criar conexões personalizadas, transformando o aprendizado em uma jornada contínua de evolução ao longo da vida.
+
+<strong>Referências indicadas pela equipe:</strong>
+• <a href="https://www.youtube.com/watch?v=nnsSUqgkDwU" target="_blank" style="color:var(--amber);text-decoration:underline">https://www.youtube.com/watch?v=nnsSUqgkDwU</a>
+• <a href="https://www.youtube.com/watch?v=QoCzTgj4bQc" target="_blank" style="color:var(--amber);text-decoration:underline">https://www.youtube.com/watch?v=QoCzTgj4bQc</a>
+• <a href="https://www.youtube.com/watch?v=g8gw8B939Eo" target="_blank" style="color:var(--amber);text-decoration:underline">https://www.youtube.com/watch?v=g8gw8B939Eo</a></p></div>
+    </div>
+  </div>
+</section>
+<hr class="hr">
+
+
+<!-- 03 IA -->
+<section class="section" id="ia">
+  <div class="super-hd rv" style="background:linear-gradient(135deg,#3a1e00 0%,#7a4a10 55%,var(--c-ia) 100%)" data-bg="IA">
+    <p class="super-eyebrow">Gerência 03 · Inovação</p>
+    <h2 class="super-title">Gerência de Inovação<br><em>e Inteligência Artificial</em></h2>
+  </div>
+  <div class="content">
+    <div class="bh rv"><span class="bh-label">Projetos</span><span class="bh-title">2 iniciativas</span></div>
+
+    <div class="pc rv">
+      <div class="pc-stripe" style="background:var(--c-ia)"></div>
+      <div class="pc-inner">
+        <p class="pc-idx">Projeto 01</p>
+        <h3 class="pc-title">DICOM Command Center (LLM DICOM)</h3>
+        <p class="pc-desc">Pela sobrecarga de informações ("infoxicação"), o DICOM Command Center foi solicitado para transformar dados dispersos em inteligência acionável por meio de multi-agentes. A iniciativa conecta diferentes bases de informação e correlaciona variáveis de forma integrada, permitindo uma visão contextualizada da operação, do mercado e dos principais indicadores da DICOM.<br><br>
+O projeto busca apoiar a tomada de decisão em todos os níveis da organização, reduzindo esforços manuais, eliminando silos de informação e ampliando a capacidade analítica da DICOM por meio de <strong>LLM própria</strong> e chat acionável para qualquer pergunta, com modelo de voz e anexos de arquivos também. Preparado também para processamentos em GPUs em Data Center para ser escalável para a FGV.<br><br>
+Com o apoio de Inteligência Artificial e modelos próprios treinados para o contexto institucional, o DICOM Command Center surge para responder, em real time, continuamente as perguntas fundamentais:<br><br>
+<strong>O que está acontecendo? · O que provavelmente vai acontecer? · O que devemos fazer agora? · O que não estamos vendo?</strong><br><br>
+De forma visual e textual.</p>
+      </div>
+    </div>
+
+    <div class="pc rv">
+      <div class="pc-stripe" style="background:var(--c-ia)"></div>
+      <div class="pc-inner">
+        <p class="pc-idx">Projeto 02</p>
+        <h3 class="pc-title">Mail Guard</h3>
+        <p class="pc-desc">Aplicação Própria da DICOM que utiliza Inteligência Artificial para transformar briefings em jornadas completas de comunicação, conectando geração de conteúdo, storytelling, qualidade e disparo automatizado em uma única plataforma.<br><br>
+A iniciativa reduz dependências operacionais, amplia a capacidade de produção em escala e fortalece a consistência da comunicação com clientes, convertendo conhecimento institucional em um ativo estratégico para relacionamento apoiando CRM, criação e marketing.<br><br>
+Possibilidade de agentes para cada fase e momento, com tonalidade de voz, possibilidade com ajuda de criação a variação de templates, headers, <strong>testes A/B</strong> e banco de dados para análises de peças. Também avalia conforme diretrizes, o <strong>Score de cada peça</strong> antes do disparo, em diversas variáveis de comunicação.</p>
+      </div>
+    </div>
+
+    <div class="bh rv"><span class="bh-label">Ideia de Formato</span><span class="bh-title">Proposta da gerência</span></div>
+
+    <div class="quote rv">"Boa tarde. Eu sou o TAI 3.0. Durante este ano acompanhei campanhas, projetos, dados, tendências e decisões da DICOM. Hoje, gostaria de compartilhar o que aprendemos juntos e como estamos construindo o futuro do marketing orientado por inteligência."</div>
+
+    <div class="fb rv">
+      <div class="fb-head"><span class="fb-icon">🤖</span><div><div class="fb-label">Proposta de apresentação</div><div class="fb-title">Keynote Tech conduzida pelo TAI 3.0 — Não é apenas contar a história. É fazer a própria história contar o que aconteceu.</div></div></div>
+      <div class="fb-body"><p class="fb-text">Apresentação inspirada em grandes keynotes de tecnologia, com foco em storytelling, impacto visual e visão de futuro. A narrativa parte do desafio do marketing em um cenário de excesso de informações e mostra como a Inteligência Artificial está transformando a DICOM de uma área focada em execução para uma <strong>organização orientada por inteligência</strong>.
+
+A apresentação será conduzida pelo <strong>TAI 3.0</strong>, atuando como a interface do DICOM Command Center, demonstrando na prática o conceito de agentes de IA apoiando a tomada de decisão. Ao longo da narrativa, o TAI apresentará resultados, aprendizados, correlações entre dados, tendências e oportunidades identificadas pelo ecossistema de inteligência da DICOM. (Muito relacionado com a ideia da Carol)
+
+A estrutura será dividida em <strong>quatro momentos</strong>:
+1. Contexto e tendências de mercado
+2. Principais resultados e ganhos obtidos no ano
+3. Evolução dos projetos estratégicos e da arquitetura de IA
+4. Visão de futuro da área
+
+O foco não será apresentar projetos isolados, mas demonstrar a <strong>construção de uma nova capacidade organizacional</strong> baseada em dados, IA e inteligência contínua.
+
+Serão utilizados vídeos curtos, animações, indicadores de impacto, demonstrações dos agentes e interações simuladas com o TAI 3.0. O objetivo é criar uma experiência inovadora e memorável, reforçando os resultados alcançados, a maturidade construída ao longo do ano e a visão de futuro da DICOM, onde pessoas e inteligência artificial atuam de forma complementar para acelerar decisões, aprendizado e geração de valor.</p></div>
+    </div>
+  </div>
+</section>
+<hr class="hr">
+
+
+<!-- 04 RELACIONAMENTO -->
+<section class="section" id="rel">
+  <div class="super-hd rv" style="background:linear-gradient(135deg,#1c0a2e 0%,var(--c-rel) 100%)" data-bg="REL">
+    <p class="super-eyebrow">Superintendência 04 · Dados</p>
+    <h2 class="super-title">Sup. de Inteligência<br><em>e Relacionamento</em></h2>
+  </div>
+  <div class="content">
+    <div class="bh rv"><span class="bh-label">Projetos</span><span class="bh-title">4 iniciativas</span></div>
+    <div class="g2">
+      <div class="pc rv">
+        <div class="pc-stripe" style="background:var(--c-rel)"></div>
+        <div class="pc-inner">
+          <p class="pc-idx">Projeto 01</p>
+          <h3 class="pc-title">Efeito do MMM na Queda do CPA</h3>
+          <p class="pc-desc">Projeto mostra que a evolução nos instrumentos de otimização e alocação de recursos tem <strong>resultados reais em volume e custo de conversão</strong>. A melhoria no Marketing Mix Modeling demonstra como a evolução metodológica se traduz diretamente em redução de CPA e aumento de eficiência nas campanhas.</p>
+        </div>
+      </div>
+      <div class="pc rv">
+        <div class="pc-stripe" style="background:var(--c-rel)"></div>
+        <div class="pc-inner">
+          <p class="pc-idx">Projeto 02</p>
+          <h3 class="pc-title">Cérebro DICOM — IA na Análise com Contexto</h3>
+          <p class="pc-desc">O projeto mostra como a IA pode ser importante na leitura de dados de diversas fontes, <strong>sintetizando a análise, introduzindo contexto e dando velocidade nas análises</strong>. O Cérebro DICOM conecta fontes distintas e permite que a IA gere análises contextualizadas com profundidade institucional.</p>
+        </div>
+      </div>
+      <div class="pc rv">
+        <div class="pc-stripe" style="background:var(--c-rel)"></div>
+        <div class="pc-inner">
+          <p class="pc-idx">Projeto 03</p>
+          <h3 class="pc-title">Lead Score — Qualificação de Leads</h3>
+          <p class="pc-desc">Projeto que desenvolve <strong>modelos estatísticos</strong> que calculam a probabilidade de conversão de leads de acordo com suas características comportamentais, permitindo priorizar os leads com maior propensão à matrícula.</p>
+        </div>
+      </div>
+      <div class="pc rv">
+        <div class="pc-stripe" style="background:var(--c-rel)"></div>
+        <div class="pc-inner">
+          <p class="pc-idx">Projeto 04</p>
+          <h3 class="pc-title">ForeBrain — IA na Análise de Pré-testes</h3>
+          <p class="pc-desc">Projeto que utiliza a IA para dar <strong>agilidade na realização de pré-testes de KVs de campanha e vídeos</strong>, permitindo testar e validar materiais criativos com muito mais velocidade antes do lançamento.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bh rv"><span class="bh-label">Ideia de Formato</span><span class="bh-title">Proposta da superintendência</span></div>
+    <div class="fb rv">
+      <div class="fb-head"><span class="fb-icon">🎥</span><div><div class="fb-label">Proposta de apresentação</div><div class="fb-title">Filme Institucional — A História do Desenvolvimento Recente da DICOM</div></div></div>
+      <div class="fb-body"><p class="fb-text">Sugiro um <strong>filme institucional</strong> focado em contar a história do desenvolvimento recente da DICOM através de seus projetos, mostrando a evolução dos instrumentos de inteligência, a sofisticação analítica e o impacto concreto que essa jornada de transformação gerou em resultados reais de negócio.</p></div>
+    </div>
+  </div>
+</section>
+<hr class="hr">
+
+
+<!-- 05 COMUNICAÇÃO E DIGITAL -->
+<section class="section" id="com">
+  <div class="super-hd rv" style="background:linear-gradient(135deg,#280510 0%,var(--c-com) 100%)" data-bg="COM">
+    <p class="super-eyebrow">Superintendência 05 · Comunicação</p>
+    <h2 class="super-title">Sup. de Comunicação<br><em>e Digital</em></h2>
+  </div>
+  <div class="content">
+
+    <div class="bh rv"><span class="bh-label">Projetos</span><span class="bh-title">26 iniciativas</span></div>
+
+    <span class="sg rv" style="color:var(--c-com)">Marca, Redes Sociais e Presença Digital</span>
+    <div class="g3">
+      <div class="pc rv"><div class="pc-stripe" style="background:var(--c-com)"></div><div class="pc-inner"><p class="pc-idx">01</p><h3 class="pc-title">Lançamento do Perfil da Gê</h3><p class="pc-desc">Criação dos perfis e desenvolvimento do planejamento de conteúdo da primeira influenciadora virtual da FGV. Os perfis no Instagram e TikTok já contam <strong>mais de 20k seguidores</strong>. A produção de conteúdos com a influenciadora virtual materializa o atributo de inovação da Fundação e ajuda a rejuvenescer a marca.</p></div></div>
+      <div class="pc rv"><div class="pc-stripe" style="background:var(--c-com)"></div><div class="pc-inner"><p class="pc-idx">02</p><h3 class="pc-title">GEO FGV — Citações nos Modelos de IA</h3><p class="pc-desc">Com o crescimento do uso de modelos de IA, passa a ser estratégico garantir que os conteúdos institucionais estejam bem estruturados, atualizados e otimizados para serem compreendidos, utilizados e citados por esses modelos. Aplicação de boas práticas de SEO, UX e conteúdo nos sites da FGV, com melhoria da estrutura das páginas e acompanhamento de tráfego vindo de plataformas de IA. Monitoramento de citações da FGV em outputs de IA com ferramentas como <strong>Semrush</strong>.</p></div></div>
+      <div class="pc rv"><div class="pc-stripe" style="background:var(--c-com)"></div><div class="pc-inner"><p class="pc-idx">03</p><h3 class="pc-title">3 Milhões de Conexões no LinkedIn</h3><p class="pc-desc">Conquistamos a marca inédita de <strong>3 milhões de seguidores no LinkedIn</strong>, reforçando o posicionamento da FGV de ser a maior instituição de ensino do mundo na plataforma.</p></div></div>
+      <div class="pc rv"><div class="pc-stripe" style="background:var(--c-com)"></div><div class="pc-inner"><p class="pc-idx">04</p><h3 class="pc-title">Ultrapassando o IBMEC no TikTok</h3><p class="pc-desc">Ultrapassamos o IBMEC no TikTok e posicionamos a Fundação como uma <strong>top 5 na plataforma</strong>.</p></div></div>
+      <div class="pc rv"><div class="pc-stripe" style="background:var(--c-com)"></div><div class="pc-inner"><p class="pc-idx">05</p><h3 class="pc-title">5 Milhões de Seguidores nos Perfis Oficiais</h3><p class="pc-desc">Até o final do ano, os perfis oficiais da FGV irão contabilizar <strong>mais de 5 milhões de seguidores</strong> nas redes sociais. Posicionar a FGV como a universidade líder no quesito seguidores no Brasil e no mercado global.</p></div></div>
+      <div class="pc rv"><div class="pc-stripe" style="background:var(--c-com)"></div><div class="pc-inner"><p class="pc-idx">06</p><h3 class="pc-title">Mais de R$ 7 bi em Valoração na Imprensa</h3><p class="pc-desc">Presença e crescimento contínuo ao longo dos anos na imprensa, com projeção de valoração para 2026 <strong>superior a R$ 7 bilhões</strong>. FGV consolidada como referência para entender o Brasil e o mundo a partir da pesquisa, conhecimento e opiniões de nossos professores e pesquisadores.</p></div></div>
+    </div>
+
+    <span class="sg rv" style="color:var(--c-com)">Identidade Visual e Criação</span>
+    <div class="g3">
+      <div class="pc rv"><div class="pc-stripe" style="background:var(--c-com)"></div><div class="pc-inner"><p class="pc-idx">07</p><h3 class="pc-title">Look &amp; Feel — IDE</h3><p class="pc-desc">Criação de uma nova identidade visual para a Educação Executiva. Fizemos um extenso trabalho de profundidade com diagnóstico, <strong>workshop co-criativo</strong> e referências até chegar na construção feita pelo time de criação.</p></div></div>
+      <div class="pc rv"><div class="pc-stripe" style="background:var(--c-com)"></div><div class="pc-inner"><p class="pc-idx">08</p><h3 class="pc-title">Font Proprietária FGV</h3><p class="pc-desc">Desenvolvimento de uma <strong>font proprietária para a FGV</strong> utilizando IA + humano.</p></div></div>
+      <div class="pc rv"><div class="pc-stripe" style="background:var(--c-com)"></div><div class="pc-inner"><p class="pc-idx">09</p><h3 class="pc-title">Brandcenter FGV</h3><p class="pc-desc">Plataforma no SharePoint com elementos visuais da identidade da FGV e de suas escolas, com orientações detalhadas para garantir aplicação correta e consistente. A plataforma conta com um <strong>agente IA especializado em identidade institucional</strong> criado no Copilot, que avalia se textos e peças visuais estão em conformidade com os manuais oficiais. Atuando como guardião da marca, promove excelência e consistência na comunicação.</p></div></div>
+      <div class="pc rv"><div class="pc-stripe" style="background:var(--c-com)"></div><div class="pc-inner"><p class="pc-idx">10</p><h3 class="pc-title">Desdobramentos de Campanhas por Automação e IA</h3><p class="pc-desc">Desenvolvimento de um fluxo utilizando <strong>FIGMA e CANVA</strong> para criação de desdobramento de peças de campanhas de performance, gerando uma economia drástica de tempo de entrega e valores.</p></div></div>
+      <div class="pc rv"><div class="pc-stripe" style="background:var(--c-com)"></div><div class="pc-inner"><p class="pc-idx">11</p><h3 class="pc-title">Produções Audiovisuais</h3><p class="pc-desc"><strong>Mais de 600 produções</strong> no 1º semestre de 2026.</p></div></div>
+    </div>
+
+    <span class="sg rv" style="color:var(--c-com)">Conteúdo, Editorial e Audiovisual</span>
+    <div class="g3">
+      <div class="pc rv"><div class="pc-stripe" style="background:var(--c-com)"></div><div class="pc-inner"><p class="pc-idx">12</p><h3 class="pc-title">Websérie Impacto em Movimento</h3><p class="pc-desc"><strong>+ de 1,7 milhões de views</strong> nos 3 primeiros episódios. A partir de trabalho de pesquisa baseado nos Relatórios de Impacto Social, elencando temas de alto impacto da FGV no desenvolvimento de soluções que contribuem para a sociedade.</p></div></div>
+      <div class="pc rv"><div class="pc-stripe" style="background:var(--c-com)"></div><div class="pc-inner"><p class="pc-idx">13</p><h3 class="pc-title">Podcast Radar FGV</h3><p class="pc-desc">Mais de <strong>200 episódios / 2,5 MM de views</strong> no 1º ano do projeto. Lançado em 2025 para ampliar a visibilidade da FGV na imprensa e no debate público. A utilização de tecnologias emergentes de IA para curadoria e produção viabilizou a migração em <strong>menos de 3 meses do formato semanal para diário</strong> (segunda a sábado).</p></div></div>
+      <div class="pc rv"><div class="pc-stripe" style="background:var(--c-com)"></div><div class="pc-inner"><p class="pc-idx">14</p><h3 class="pc-title">FGV Notícias</h3><p class="pc-desc">Mais de <strong>2,5 MM de views</strong> no 1º semestre de 2026 (projetado). Produção diária de notícias com interlocução contínua com Escolas e Unidades da FGV para apuração e produção dos conteúdos.</p></div></div>
+      <div class="pc rv"><div class="pc-stripe" style="background:var(--c-com)"></div><div class="pc-inner"><p class="pc-idx">15</p><h3 class="pc-title">1ª Websérie 100% Criada por IA</h3><p class="pc-desc">Desenvolvimento da primeira websérie que promete transformar a história em conteúdo audiovisual, utilizando a riqueza dos arquivos históricos do <strong>CPDOC</strong> como fonte. Comunica o atributo de inovação, reforça a autoridade e otimiza a produção de vídeo.</p></div></div>
+      <div class="pc rv"><div class="pc-stripe" style="background:var(--c-com)"></div><div class="pc-inner"><p class="pc-idx">16</p><h3 class="pc-title">Podcast Impacto Social FGV</h3><p class="pc-desc"><strong>18 episódios / + de 20 professores e/ou pesquisadores / + 3 MM de views</strong> (projetado). Traduzir a FGV e sua abrangente atuação com linguagem emocional e envolvente para o público.</p></div></div>
+    </div>
+
+    <span class="sg rv" style="color:var(--c-com)">Sites, UX e Tecnologia Digital</span>
+    <div class="g3">
+      <div class="pc rv"><div class="pc-stripe" style="background:var(--c-com)"></div><div class="pc-inner"><p class="pc-idx">17</p><h3 class="pc-title">Novo App do Aluno FGV</h3><p class="pc-desc">App consolidado para alunos centralizando numa única experiência móvel o que hoje está disperso em Portal, E-Class, SharePoint, e-mail .edu e WhatsApp. Ciclo completo do discovery ao protótipo conduzido por uma pessoa: <strong>~85% de redução no tempo de entrega</strong>.</p></div></div>
+      <div class="pc rv"><div class="pc-stripe" style="background:var(--c-com)"></div><div class="pc-inner"><p class="pc-idx">18</p><h3 class="pc-title">Novo Site EAESP</h3><p class="pc-desc">Nova versão do site EAESP para melhor experiência aos diferentes tipos de usuários. Garantindo melhor <strong>encontrabilidade dos programas</strong> e uma jornada de inscrição com menos ruído.</p></div></div>
+      <div class="pc rv"><div class="pc-stripe" style="background:var(--c-com)"></div><div class="pc-inner"><p class="pc-idx">19</p><h3 class="pc-title">Internalização de Testes A/B nos Sites</h3><p class="pc-desc">Solução interna de testes A/B com <strong>Cloudflare Worker</strong> + SmartCode FGV + Google Tag Manager para controle, padronização e mensuração dos experimentos. Maior autonomia, redução de dependência de ferramentas externas e apoio à tomada de decisão com base em dados de comportamento e conversão.</p></div></div>
+      <div class="pc rv"><div class="pc-stripe" style="background:var(--c-com)"></div><div class="pc-inner"><p class="pc-idx">20</p><h3 class="pc-title">Ferramenta de Pesquisas dentro dos Sites</h3><p class="pc-desc">Solução interna com Cloudflare Worker para controlar perguntas, definir páginas aptas a receber a pesquisa e gerenciar o percentual de usuários. Implementação via GTM. Maior autonomia para coletar feedbacks, segmentar pesquisas por página e gerar insumos para melhorias de UX, conteúdo e conversão.</p></div></div>
+      <div class="pc rv"><div class="pc-stripe" style="background:var(--c-com)"></div><div class="pc-inner"><p class="pc-idx">21</p><h3 class="pc-title">Integração com IAs + MCP</h3><p class="pc-desc">Integrações via MCP para conectar modelos de IA a <strong>GA4, Search Console, BigQuery, YouTube</strong>, entre outras fontes. A IA acessa contextos, executa consultas, organiza informações e apoia análises em linguagem natural, reduzindo esforço operacional e acelerando a geração de insights, relatórios e recomendações.</p></div></div>
+    </div>
+
+    <span class="sg rv" style="color:var(--c-com)">Vertical de Eventos</span>
+    <div class="g3">
+      
+      <div class="pc rv"><div class="pc-stripe" style="background:var(--c-com)"></div><div class="pc-inner"><p class="pc-idx">22</p><h3 class="pc-title">Sistema de Reserva de Eventos</h3><p class="pc-desc">Unificação dos sistemas de reserva de espaços presenciais e online em um único, de forma intuitiva, com bloqueios e notificações. Desenvolvido com a Gerência de IA, atendeu todas as necessidades da vertical. <strong>Ganho em economia</strong>: gasto que seria feito com fornecedor externo passou a custo zero.</p></div></div>
+      <div class="pc rv"><div class="pc-stripe" style="background:var(--c-com)"></div><div class="pc-inner"><p class="pc-idx">23</p><h3 class="pc-title">Calculadora de Eventos</h3><p class="pc-desc">Sistema feito por IA que consulta planilhas de dados e monta a <strong>estimativa de custo de um evento</strong>, gerando ao final a planilha orçamentária. Com a recorrência de solicitações que não viravam eventos por limitação de verba, a equipe perdia dias elaborando orçamentos. A solução resolve esse processo de forma rápida e estratégica.</p></div></div>
+      <div class="pc rv"><div class="pc-stripe" style="background:var(--c-com)"></div><div class="pc-inner"><p class="pc-idx">24</p><h3 class="pc-title">QR Codes Estratégicos em Webinars</h3><p class="pc-desc">Implementação de QR Codes nos webinars da FGV, conectando a audiência às páginas dos programas relacionados aos temas apresentados. A área realizou mapeamento das temáticas, tagueamento estratégico dos links e desenvolvimento de <strong>QR Codes padronizados</strong> prontos para uso na plataforma de transmissão.</p></div></div>
+      <div class="pc rv"><div class="pc-stripe" style="background:var(--c-com)"></div><div class="pc-inner"><p class="pc-idx">25</p><h3 class="pc-title">Agente de Eventos Clarice</h3><p class="pc-desc"><strong>Agente de IA no Copilot</strong> para apoiar a produção de post-mortems e memorandos de eventos, promovendo padronização e ganho de produtividade. A solução amplia a geração de registros de post-mortem e qualifica os insights estratégicos gerados a partir de cada evento.</p></div></div>
+    </div>
+
+
+    <div class="bh rv"><span class="bh-label">Ideia de Formato</span><span class="bh-title">Proposta da superintendência</span></div>
+
+    <div class="fb rv">
+      <div class="fb-head"><span class="fb-icon">🎬</span><div><div class="fb-label">Proposta de apresentação</div><div class="fb-title">Três propostas elaboradas pela superintendência</div></div></div>
+      <div class="fb-body"><p class="fb-text"><strong>Proposta 1: Vídeo em Croma + Motion</strong>
+
+A abertura é feita com <strong>Facó no palco</strong> apresentando os resultados e "chamando" Gabriella, que aparece em um vídeo gravado em fundo croma. O diferencial está na transição: Gabriella literalmente <strong>"sai do vídeo" e sobe ao palco</strong>, criando um efeito cinematográfico de imersão. O encerramento traz Gê (a IA) aparecendo no telão com falas bem-humoradas sobre presença nas redes, finalizando com o envio do LinkedIn via WhatsApp em tempo real. (3D com gráficos na frente da Gabriella quando estiver em vídeo)
+
+<strong>Proposta 2: Filme "O Pulsar da FGV"</strong>
+
+Entender com o Facó (que possui o melhor histórico da DICOM) sobre a presença e mudanças para toda a FGV. Criar uma sinopse e chamar uma produtora. A ideia é que o filme tenha <strong>duas "camadas" com tela dividida</strong>: uma mostrando histórias com situações em que a FGV gerou impacto (por exemplo, algum C-Level que lembra que só chegou lá porque fez graduação, MBA e mestrado na FGV). Na outra metade da tela, mostrando o que está na superfície, mas foi o que fez esse C-Level chegar na FGV: as ações da DICOM (branding, criativas, inovação, performance etc).
+
+Exemplo de referência: <a href="https://www.youtube.com/watch?v=QeGlSXdVVD4" target="_blank" style="color:var(--amber);text-decoration:underline">https://www.youtube.com/watch?v=QeGlSXdVVD4</a>
+
+<strong>O Pulsar da FGV, Conceito do filme:</strong>
+
+Os números mostram uma parte importante das áreas. Mostram crescimento, alcance, reconhecimento, resultado. Mas existe algo antes de cada número.
+
+<em>Antes de uma matrícula, existe uma decisão.
+Antes de uma pesquisa publicada, existe uma inquietação.
+Antes de uma aula, existe preparo.
+Antes de uma estratégia, existe responsabilidade.
+Antes da FGV ser reconhecida, existe muita gente fazendo a FGV acontecer todos os dias.</em>
+
+<strong>Este filme parte dessa ideia: o que acontece antes de um resultado virar indicador?</strong>
+
+<strong>Proposta 3: Sem Apresentação, "No Bullshit, Only Outcomes"</strong>
+
+Esta proposta aposta em uma abordagem direta e sem distrações: <strong>apenas tela preta com frases, sem slides ou PPT</strong>. O conceito central é resumido em dois princípios: <strong>No Bullshit</strong> e <strong>Only Outcomes</strong>, comunicando maturidade e confiança nos resultados. É a proposta mais ousada visualmente, ideal para um evento onde o impacto emocional e a clareza de mensagem são mais importantes do que o detalhamento técnico.
+
+Na tela preta inicial (<em>No Bullshit</em>): apenas <strong>áudios em cortes de diretores elogiando</strong>. Não aparece imagem deles, apenas voz, que todos vão conseguir identificar. Quando vira para <em>Outcomes</em>, os resultados aparecem de forma bem direta.
+
+<em>(Ainda em desenvolvimento, em conversa com o Facó)</em></p></div>
+    </div>
+  </div>
+</section>
+<hr class="hr">
+
+
+<!-- 06 PLANEJAMENTO E GESTÃO -->
+<section class="section" id="plan">
+  <div class="super-hd rv" style="background:linear-gradient(135deg,#0b1a06 0%,var(--c-plan) 100%)" data-bg="PG">
+    <p class="super-eyebrow">Superintendência 06 · Plan. &amp; Gestão</p>
+    <h2 class="super-title">Sup. de Planejamento<br><em>e Gestão</em></h2>
+  </div>
+  <div class="content">
+    <div class="bh rv"><span class="bh-label">Projetos</span><span class="bh-title">5 iniciativas</span></div>
+    <div class="g2">
+      <div class="pc rv"><div class="pc-stripe" style="background:var(--c-plan)"></div><div class="pc-inner"><p class="pc-idx">Projeto 01</p><h3 class="pc-title">Processo Seletivo Inteligente com Agente de IA</h3><p class="pc-desc">Agente de IA para apoiar os gestores durante o processo seletivo.</p></div></div>
+      <div class="pc rv"><div class="pc-stripe" style="background:var(--c-plan)"></div><div class="pc-inner"><p class="pc-idx">Projeto 02</p><h3 class="pc-title">Provisionamento Automatizado</h3><p class="pc-desc">Automação do provisionamento das escolas, unidades e IDE.</p></div></div>
+      <div class="pc rv"><div class="pc-stripe" style="background:var(--c-plan)"></div><div class="pc-inner"><p class="pc-idx">Projeto 03</p><h3 class="pc-title">Pagamentos e Geração de OC Automatizados</h3><p class="pc-desc">Automação do fluxo de pagamentos e da geração de Ordens de Compra, reduzindo etapas manuais e retrabalho.</p></div></div>
+      <div class="pc rv"><div class="pc-stripe" style="background:var(--c-plan)"></div><div class="pc-inner"><p class="pc-idx">Projeto 04</p><h3 class="pc-title">Avaliação de Desempenho com Agente de IA</h3><p class="pc-desc">Agente de IA para apoiar a análise de desempenho, consolidando informações e gerando insights para tomada de decisão.</p></div></div>
+      <div class="pc rv"><div class="pc-stripe" style="background:var(--c-plan)"></div><div class="pc-inner"><p class="pc-idx">Projeto 05</p><h3 class="pc-title">Process Talk</h3><p class="pc-desc">Bot integrado ao documento/norma, permitindo que o usuário clique e faça <strong>perguntas diretamente sobre o conteúdo apresentado</strong>.</p></div></div>
+    </div>
+
+    <div class="bh rv"><span class="bh-label">Ideia de Formato</span><span class="bh-title">Proposta da superintendência</span></div>
+
+    <div class="fb rv">
+      <div class="fb-head"><span class="fb-icon">🧭</span><div><div class="fb-label">Proposta de apresentação</div><div class="fb-title">Uma narrativa estratégica em sete formatos</div></div></div>
+      <div class="fb-body"><p class="fb-text">O diretor abre com uma frase de impacto: <strong>"Hoje, não vamos apresentar tendências. Vamos simular uma decisão estratégica em tempo real."</strong>
+
+<strong>Formato "Escolha seu Futuro"</strong>
+
+A narrativa mostra quatro futuros possíveis para a FGV: <strong>a FGV reativa</strong>, que decide depois que o mercado já mudou; <strong>a FGV eficiente</strong>, que usa IA para automatizar e ganhar produtividade; <strong>a FGV preditiva</strong>, que antecipa demanda, concorrência e comportamento do aluno; e <strong>a FGV aumentada</strong>, que integra pessoas, dados e IA em todos os níveis de decisão. A frase que amarra tudo: <em>"Todos esses futuros são possíveis. A diferença está nas decisões que tomamos agora."</em>
+
+<strong>Formato "O Julgamento da Inovação"</strong>
+
+A pergunta central é provocadora: <strong>"A inteligência artificial é modismo ou vantagem competitiva?"</strong> A apresentação é estruturada como um debate dramatizado, com acusação (riscos, hype, medo), defesa (eficiência, personalização, inteligência de mercado), evidências (dados, cases, aplicações internas), uma testemunha surpresa (agente de IA respondendo ao vivo) e, ao final, o veredito: onde a FGV deve agir.
+
+<strong>Formato "Agente ao Vivo"</strong>
+
+Durante a apresentação, um diretor ou o presidente faz uma pergunta estratégica real, como: <em>"Qual é o potencial de crescimento do MBA em Campinas?"</em> ou <em>"Como a FGV está posicionada em relação ao Insper em pós-graduação?"</em>. A partir daí, o agente processa a questão diante de todos, com a tela projetada e o raciocínio sendo construído em tempo real, com a resposta surgindo progressivamente. O tempo de espera, de um a dois minutos, é justamente onde acontece o espetáculo: o público acompanha, em silêncio, a IA analisando dados, conectando hipóteses e estruturando uma resposta.
+
+<strong>Formato "Sala de Crise"</strong>
+
+O cenário é de pressão real: <strong>"Estamos em 2027. Um novo player entrou no mercado com cursos flexíveis, precificação agressiva, atendimento automatizado e personalização em escala. Como a FGV responde?"</strong> A partir daí, os apresentadores conduzem a análise, o que mudou, quais sinais já existiam, o que a IA poderia ter antecipado, e que capacidades precisamos construir agora. Esse formato cria urgência e evita o genérico.
+
+<strong>Formato "Noticiário do Futuro"</strong>
+
+A abertura é um vídeo simulando um jornal de 2030, com manchetes como: <em>"Instituições que integraram IA à estratégia ampliam vantagem competitiva no ensino superior"</em> e <em>"Alunos passam a escolher cursos com apoio de agentes inteligentes."</em> O diretor entra em cena e conclui: <strong>"Essas manchetes ainda não aconteceram. Mas os sinais já estão aqui."</strong>
+
+<strong>Formato "Antes e Depois da Inteligência"</strong>
+
+Para cada decisão estratégica, o telão mostra dois mundos lado a lado. <strong>Hoje:</strong> reuniões, relatórios dispersos, análises manuais, tempo alto para cruzar informações, decisões baseadas em recortes parciais. <strong>Com inteligência aumentada:</strong> agentes especializados, dados integrados, simulação de cenários, respostas executivas e monitoramento contínuo. O contraste fala por si.
+
+<strong>"Quando os Dados Entram na Reunião"</strong>
+
+Um formato híbrido que combina filme curto de abertura, simulação de reunião estratégica, agente de IA ao vivo, narrativa de futuro e encerramento com plano de ação. A estrutura em seis momentos: abertura cinematográfica em 2030, volta para 2026 com os sinais já dados, diagnóstico de mercado e operação, demonstração do agente respondendo perguntas reais, visão da FGV como organização aumentada por inteligência, e a decisão: quais capacidades construir agora. A frase de fechamento: <em>"O futuro da inteligência não está em substituir a decisão humana. Está em fazer com que cada decisão chegue mais informada, mais rápida e mais estratégica."</em></p></div>
+    </div>
+
+  </div>
+</section>
+
+
+
+
+<script>
+const rv=document.querySelectorAll('.rv');
+const io=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.06});
+rv.forEach(el=>io.observe(el));
+const secs=['mkt','ide','ia','rel','com','plan'].map(id=>document.getElementById(id));
+const lks=document.querySelectorAll('.nav a');
+const nio=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)lks.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+x.target.id))})},{threshold:.22});
+secs.forEach(s=>s&&nio.observe(s));
+</script>
+</body>
+</html>
